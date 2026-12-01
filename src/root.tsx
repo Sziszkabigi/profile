@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { SiteHeader } from "./components/SiteHeader/SiteHeader";
 import styles from "./pages.module.css";
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -22,8 +23,11 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
-    <main className={styles.content}>
-      <Outlet />
-    </main>
+    <div className={styles.content}>
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1}>
+        <Outlet />
+      </main>
+    </div>
   );
 }
